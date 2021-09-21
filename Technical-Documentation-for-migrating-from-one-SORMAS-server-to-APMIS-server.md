@@ -1,3 +1,4 @@
+[APMIS MIGRATION GUIDE.pdf](https://github.com/xlg8/APMIS-Project/files/7204319/APMIS.MIGRATION.GUIDE.pdf)
 Secure access to the server using public key authentication.
 
 Create limited operating system user
