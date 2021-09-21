@@ -1,4 +1,4 @@
-***Introduction***
+Introduction
 This guide serves as a reference for developers and code reviewers and contains a list of often forgotten or overlooked things when implementing or reviewing code changes to SORMAS. We heavily encourage to actively refer to it when performing one of these tasks in order to improve the quality of the software. This guide will be maintained and updated with new aspects as we learn about them. If you are working on SORMAS and there is something that you think would be a good addition, please let us know in our Gitter channel or open a task issue with your request.
 
 General
