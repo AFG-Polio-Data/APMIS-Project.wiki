@@ -24,7 +24,7 @@ A basic campaign form definition containing two fields would look like this and 
   }
 ]
 ````
-````
+
 Fields can be customized with a number of attributes that, in turn, support a variety of potential values:
 
 #### "type"
@@ -42,6 +42,7 @@ The type defines the basic functionalities of the field: whether it expects user
 		DATE
 		DROPDOWN (requires options)
 		DECIMAL		
+
 *section*: Marks the beginning of a new section. This will add a background color to all fields within the section. Starting a new section will end the previous one. Background colors alternate between a lighter and a darker grey.  
 *label*: A text label that can be used for descriptions or instructions. Does not support user input.  
 *text*: A text field that allows input without restrictions regarding the entered characters.  
@@ -88,7 +89,7 @@ The min and max parameters are used to pass minimum and maximum input values for
 Campaign data forms can also have fields (`expression="... SpEL expression ..."`) that are calculated based on the number 
 entered for e.g. "Missed children based on recall" (>=2) and "Number of houses team did not visit" (>=2).
 An expression can contain math operators (+, -, ..) and logic operators (e.g. ''missedChrildren > 2'').
-```
+````
 [
   {
 	"type": "number",
@@ -112,9 +113,9 @@ An expression can contain math operators (+, -, ..) and logic operators (e.g. ''
   }
 ]
 
-```
+````
 
-```
+````
 
 [
   {
@@ -131,13 +132,13 @@ An expression can contain math operators (+, -, ..) and logic operators (e.g. ''
 	"styles": ["row", "col-3"]
   }
 ]
-```
+````
 See [Spring Expression Language (SpEL)](https://docs.spring.io/spring-framework/docs/5.3.2/reference/html/core.html#expressions-operators) for more information.
 
 ### Translations
 Campaign forms can be translated to every language that is supported by SORMAS. To do this, JSON needs to be specified in the campaignformtranslations column. A basic translation definition would look like this:
 
-```
+````
 [
   {
     "languageCode": "en_AF",
@@ -153,13 +154,13 @@ Campaign forms can be translated to every language that is supported by SORMAS. 
     ]
   }
 ]
-```
+````
 The *languageCode* attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The *translations* attribute expects a list of translations, each of which need to specify the *elementId, which is the id of the translated field in the form, and a translated **caption* that supports basic HTML elements.
 
 
 ### Examples
 An example JSON definition to collect data on missed children for vaccination campaigns:
-```
+````
 [{
 	"type": "section",
 	"id": "totalNumbersSection"
@@ -236,19 +237,20 @@ An example JSON definition to collect data on missed children for vaccination ca
 	"caption": "Poor screening by team",
 	"styles": ["col-6"]
 }, {
-	"type": "number",
+	"type": "range",
 	"id": "childAbsent",
 	"caption": "Children absent",
+	"styles": ["col-6"],
+        "constraints": ["max=10", "min=2"]
+}, {
+	"type": "decimal",
+	"id": "weight",
+	"caption": "Average Newborn weight",
 	"styles": ["col-6"]
 }, {
-	"type": "number",
-	"id": "newbornSickSleep",
-	"caption": "Newborn, Sick, Sleep",
-	"styles": ["col-6"]
-}, {
-	"type": "number",
-	"id": "refusal",
-	"caption": "Refusal",
+	"type": "date",
+	"id": "reportDate",
+	"caption": "Date of Reporting",
 	"styles": ["col-6"]
 }, {
 	"type": "number",
@@ -298,4 +300,4 @@ An example JSON definition to collect data on missed children for vaccination ca
 	"dependingOn": "missedArea",
 	"dependingOnValues": ["yes"]
 }]
-```
+````
