@@ -50,7 +50,7 @@ The type defines the basic functionalities of the field: whether it expects user
 *checkboxbasic*: A field that takes options input and allows users select one or multiple values using a regular checkbox display.
 *radio*: A field that allows users select ONLY ONE option value.
 *radiobasic*: A field that allows users select ONLY ONE option value redenred in the regular radio 				display.
-*range*: A field that allows only input greater than or equals to the MIN value provided and less 			than on equals to the MAX value provided.
+*range*: A field that allows only input greater than or equals to the MIN value provided and less than on equals to the MAX value provided.
 *date*: Provides interface for the input of a date value in the standard DD/MM/YYYY format.
 *dropdown*: A field that takes options inputs and allows users select a value from a dropdown list.
 *decimal*: A field that allows only decimal numbers.
