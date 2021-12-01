@@ -1,4 +1,4 @@
-## Campaign Form Definition
+````## Campaign Form Definition
 The Campaign module of SORMAS supports forms that can be defined using JSON and that are dynamically built based on these definitions. As there currently is no user interface to save these definitions, they need to be manually added to the campaignforms table in the database:
 
 
@@ -45,13 +45,13 @@ The type defines the basic functionalities of the field: whether it expects user
 *label*: A text label that can be used for descriptions or instructions. Does not support user input.  
 *text*: A text field that allows input without restrictions regarding the entered characters.  
 *number*: A number field that only allows entering numbers.  
-*yes-no*: A field that allows users to select between two options ("Yes" and "No").
+*yes-no*: A field that allows users to select between two options ("Yes" and "No"). 
 *checkbox*: A field that takes input options and allows users select one or multiple values using a modern UI.
 *checkboxbasic*: A field that takes options input and allows users select one or multiple values using a regular checkbox display.
 *radio*: A field that allows users select ONLY ONE option value.
-*radiobasic*: A field that allows users select ONLY ONE option value redenred in the regular radio 				display.
+*radiobasic*: A field that allows users select ONLY ONE option value rendered in the regular radio 				display.
 *range*: A field that allows only input greater than or equals to the MIN value provided and less than on equals to the MAX value provided.
-*date*: Provides interface for the input of a date value in the standard DD/MM/YYYY format.
+*date*: Provides interface for the input of a date value in the standard dd/MM/YYYY format.
 *dropdown*: A field that takes options inputs and allows users select a value from a dropdown list.
 *decimal*: A field that allows only decimal numbers.
 #### "options"
