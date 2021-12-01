@@ -43,19 +43,20 @@ The type defines the basic functionalities of the field: whether it expects user
 		DROPDOWN (requires options)
 		DECIMAL		
 
-*section*: Marks the beginning of a new section. This will add a background color to all fields within the section. Starting a new section will end the previous one. Background colors alternate between a lighter and a darker grey.  
-*label*: A text label that can be used for descriptions or instructions. Does not support user input.  
-*text*: A text field that allows input without restrictions regarding the entered characters.  
-*number*: A number field that only allows entering numbers.  
-*yes-no*: A field that allows users to select between two options ("Yes" and "No"). 
-*checkbox*: A field that takes input options and allows users select one or multiple values using a modern UI.
-*checkboxbasic*: A field that takes options input and allows users select one or multiple values using a regular checkbox display.
-*radio*: A field that allows users select ONLY ONE option value.
-*radiobasic*: A field that allows users select ONLY ONE option value rendered in the regular radio 				display.
-*range*: A field that allows only input greater than or equals to the MIN value provided and less than on equals to the MAX value provided.
-*date*: Provides interface for the input of a date value in the standard dd/MM/YYYY format.
-*dropdown*: A field that takes options inputs and allows users select a value from a dropdown list.
-*decimal*: A field that allows only decimal numbers.
+* *section* : Marks the beginning of a new section. This will add a background color to all fields within the section. Starting a new section will end the previous one. Background colors alternate between a lighter and a darker grey.  
+* *label* : A text label that can be used for descriptions or instructions. Does not support user input.  
+* *text* : A text field that allows input without restrictions regarding the entered characters.  
+* *number* : A number field that only allows entering numbers.  
+* *yes-no* : A field that allows users to select between two options ("Yes" and "No"). 
+* *checkbox* : A field that takes input options and allows users select one or multiple values using a modern UI.
+* *checkboxbasic* : A field that takes options input and allows users select one or multiple values using a regular checkbox display.
+* *radio* : A field that allows users select ONLY ONE option value.
+* *radiobasic* : A field that allows users select ONLY ONE option value rendered in the regular radio display.
+* *range* : A field that allows only input greater than or equals to the MIN value provided and less than on equals to the MAX value provided.
+* *date* : Provides interface for the input of a date value in the standard dd/MM/YYYY format.
+* *dropdown* : A field that takes options inputs and allows users select a value from a dropdown list.
+* *decimal* : A field that allows only decimal numbers.
+
 #### "options"
 The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types. The options provide definite values to be selected by the user. 
 
@@ -74,10 +75,10 @@ Optional attribute that can be used to change the visual appearance of the field
 Campaign forms use a grid system with 12 columns. By default, text and number fields take 4 columns (so 1/3rd of the width) and yes-no fields take the full width of a row.
 The supported values are:
 
-*inline*: Displays the field in line with others. This is the default for text and number fields.  
-*row*: Makes the field take the whole width of the row. This is the default for yes-no fields.  
-*first*: Pushes the field to the next row and makes it the first element in that row.  
-*col-1, col-2, ..., col-12*: Defines how many columns the field should take. If the amount of columns would exceed the maximum number of columns for the current row, the field is pushed to the next row.
+* *inline* : Displays the field in line with others. This is the default for text and number fields.  
+* *row* : Makes the field take the whole width of the row. This is the default for yes-no fields.  
+* *first* : Pushes the field to the next row and makes it the first element in that row.  
+* *col-1, col-2, ..., col-12* : Defines how many columns the field should take. If the amount of columns would exceed the maximum number of columns for the current row, the field is pushed to the next row.
 
 #### "dependingOn" and "dependingOnValues"
 Allows to make the visibility of the field conditional on the value of another field in the same form. dependingOn expects the ID of the other field, dependingOnValues expects a list of values. If the field specified in dependingOn contains one of these values, the field for which this attribute is specified is made visible; otherwise it's hidden. The expected notation for dependingOnValues is `["dependingOnValues": ["yes"]`.
@@ -155,7 +156,7 @@ Campaign forms can be translated to every language that is supported by SORMAS. 
   }
 ]
 ````
-The *languageCode* attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The *translations* attribute expects a list of translations, each of which need to specify the *elementId, which is the id of the translated field in the form, and a translated **caption* that supports basic HTML elements.
+The * *languageCode* * attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The * *translations* * attribute expects a list of translations, each of which need to specify the * *elementId, which is the id of the translated field in the form, and a translated * ** *caption* * that supports basic HTML elements.
 
 
 ### Examples
