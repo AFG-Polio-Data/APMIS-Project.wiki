@@ -36,19 +36,26 @@ The type defines the basic functionalities of the field: whether it expects user
 		CHECKBOX (requires "options" field)
 		CHECKBOXBASIC (requires "options" field)
 		RADIO (requires "options" field)
-		RADIOBASIC (requires "options" field)		
+		RADIOBASIC (requires "options" field)
+		RANGE (requires max and min value)
+		DATE
+		DROPDOWN (requires options)
+		DECIMAL		
 *section*: Marks the beginning of a new section. This will add a background color to all fields within the section. Starting a new section will end the previous one. Background colors alternate between a lighter and a darker grey.  
 *label*: A text label that can be used for descriptions or instructions. Does not support user input.  
 *text*: A text field that allows input without restrictions regarding the entered characters.  
-*number*: A text field that only allows entering numbers.  
+*number*: A number field that only allows entering numbers.  
 *yes-no*: A field that allows users to select between two options ("Yes" and "No").
 *checkbox*: A field that takes input options and allows users select one or multiple values using a modern UI.
-*checkboxbasic*: A field that takes input options and allows users select one or multiple values using a regular checkbox display.
+*checkboxbasic*: A field that takes options input and allows users select one or multiple values using a regular checkbox display.
 *radio*: A field that allows users select ONLY ONE option value.
-*radio*: A field that allows users select ONLY ONE option value.
-
+*radiobasic*: A field that allows users select ONLY ONE option value redenred in the regular radio 				display.
+*range*: A field that allows only input greater than or equals to the MIN value provided and less 			than on equals to the MAX value provided.
+*date*: Provides interface for the input of a date value in the standard DD/MM/YYYY format.
+*dropdown*: A field that takes options inputs and allows users select a value from a dropdown list.
+*decimal*: A field that allows only decimal numbers.
 #### "options"
-The options field is used to pass options for RADIO and CHECKBOX types. The options provide definite values to be selected by the user. 
+The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types. The options provide definite values to be selected by the user. 
 
 #### "id"
 The ID of the field that is used to reference it in other fields and to provide translations. This attribute must be specified for all fields and 
@@ -72,6 +79,9 @@ The supported values are:
 
 #### "dependingOn" and "dependingOnValues"
 Allows to make the visibility of the field conditional on the value of another field in the same form. dependingOn expects the ID of the other field, dependingOnValues expects a list of values. If the field specified in dependingOn contains one of these values, the field for which this attribute is specified is made visible; otherwise it's hidden. The expected notation for dependingOnValues is `["dependingOnValues": ["yes"]`.
+
+#### "min" and "max"
+The min and max parameters are used to pass minimum and maximum input values for the RANGE type.
 
 #### "expression"
 Campaign data forms can also have fields (`expression="... SpEL expression ..."`) that are calculated based on the number 
