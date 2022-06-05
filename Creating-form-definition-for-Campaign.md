@@ -64,7 +64,7 @@ The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types
 The ID of the field that is used to reference it in other fields and to provide translations. This attribute must be specified for all fields and 
 has to be unique within the form.
 
-The * *readonly field* * to define as attribut at readonly, and hide from analysis and data listing, please add the key word "readonly" to the id of such field, this will trigger the system not to identify such field as data field on the JSON form.
+The * *readonly key word* * to define an attribute as a readonly, and hidden field for data analysis and data listing modules, please add the key word "readonly" to the id of such field, this will trigger the system not to identify such field as data field on the JSON form.
 
 #### "caption"
 The default caption for the field. Supports basic HTML tags, e.g. headline tags, line breaks, bold, italic, underline, etc.
