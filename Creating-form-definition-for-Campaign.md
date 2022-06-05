@@ -158,6 +158,7 @@ Campaign forms can be translated to every language that is supported by SORMAS. 
 ````
 The * *languageCode* * attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The * *translations* * attribute expects a list of translations, each of which need to specify the * *elementId, which is the id of the translated field in the form, and a translated * ** *caption* * that supports basic HTML elements.
 
+The * *readonly field* * to define as attribut at readonly, and hide from analysis and data listing, please add the key word "readonly" to the id of such field, this will trigger the system not to identify such field as data field on the JSON form.
 
 ### Examples
 An example JSON definition to collect data on missed children for vaccination campaigns:
