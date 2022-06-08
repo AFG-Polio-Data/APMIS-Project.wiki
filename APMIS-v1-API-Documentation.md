@@ -62,7 +62,7 @@ The following endpoints are available in this version
 | :--- | :--- |:--- |
 | /v1/campaigns| |return a list of all active campaigns |
 | /v1/campaigns/{uuid}| Campaign uuid `Long` | return the campaign information a campaign|
-| /campaigns/{uuid}/forms| Campaign uuid `Long` | return the campaign form metas of the campaign |
-| /campaigns/{campaign_uuid}/forms/{form_uuid} | Campaign uuid `Long`, Form uuid `Long` | return all campaign form data of a form associated with the campaign|
+| /v1/campaigns/{uuid}/forms| Campaign uuid `Long` | return the campaign form metas of the campaign |
+| /v1/campaigns/{campaign_uuid}/forms/{form_uuid} | Campaign uuid `Long`, Form uuid `Long` | return all campaign form data of a form associated with the campaign|
 
 The `/v1/campaigns` is the starting point for all requests.
