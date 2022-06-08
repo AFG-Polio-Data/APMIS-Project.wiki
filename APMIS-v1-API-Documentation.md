@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 APMIS (Afghanistan Polio Management Information System) is a supplemental immunization activities management system to manage the vaccination activities in the country.
 
