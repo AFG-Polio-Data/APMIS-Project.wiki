@@ -43,6 +43,7 @@ The type defines the basic functionalities of the field: whether it expects user
 		DROPDOWN (requires options)
 		DECIMAL		
 
+* *daywise* : A tab sheet field that can be used for categorising forms into days for form entry on multiple days. This field also requires an id and a closing daywise tag to indicate the end of the daywise forms.
 * *section* : Marks the beginning of a new section. This will add a background color to all fields within the section. Starting a new section will end the previous one. Background colors alternate between a lighter and a darker grey.  
 * *label* : A text label that can be used for descriptions or instructions. Does not support user input.  
 * *text* : A text field that allows input without restrictions regarding the entered characters.  
@@ -64,8 +65,14 @@ The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types
 The ID of the field that is used to reference it in other fields and to provide translations. This attribute must be specified for all fields and 
 has to be unique within the form.
 
-The * *readonly key word* * to define an attribute as a readonly, and hidden field for data analysis and data listing modules, please add the key word "readonly" to the id of such field, this will trigger the system not to identify such field as data field on the JSON form.
-
+The * *readonly* * keyword can be used to define an attribute as a read-only, and hidden field for data analysis and data listing modules. Kindly concatenate the id field value with the keyword. This will trigger the system not to identify such fields as a data field on the JSON form.
+````
+{
+    "type": "number",
+    "id": "FieldId_readonly",
+    "caption": "Caption of the readonly field"
+  }
+````
 #### "caption"
 The default caption for the field. Supports basic HTML tags, e.g. headline tags, line breaks, bold, italic, underline, etc.
 
