@@ -76,8 +76,11 @@ The * *readonly* * keyword can be used to define an attribute as a read-only, an
 #### "caption"
 The default caption for the field. Supports basic HTML tags, e.g. headline tags, line breaks, bold, italic, underline, etc.
 
-#### "important"
-Flags important fields that should be entered by the users and are shown in the overview list of campaign form data. (e.g. "important": true)
+#### "Required fields"
+Form fields can be set as required to make sure the form cannot be submitted without inputting validated values at the point of data entry. This is done by setting:
+````
+"important":"true"
+```` 
 
 #### "styles"
 Optional attribute that can be used to change the visual appearance of the field. Multiple styles can be specified at once. The expected notation is `["style1", "style2"]`. 
