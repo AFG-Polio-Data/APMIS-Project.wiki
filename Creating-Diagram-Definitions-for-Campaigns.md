@@ -1,44 +1,44 @@
 https://github.com/hzi-braunschweig/SORMAS-Project/wiki/Creating-Diagram-Definitions-for-Campaigns
-ntroduction
+## Introduction
 The Campaign module of SORMAS supports basic diagrams that can be displayed on the Campaign Dashboard and that are defined using the JSON format. As with campaign form definitions, there is currently no user interface to insert these diagrams into the database. Instead, the following script can be used to do so manually:
 
-INSERT INTO campaigndiagramdefinition(id, uuid, changedate, creationdate, diagramid, diagramtype, diagramcaption)
-	VALUES (nextval('entity_seq'), overlay(overlay(overlay(
-		substring(upper(REPLACE(CAST(CAST(md5(CAST(random() AS text) || CAST(clock_timestamp() AS text)) AS uuid) AS text), '-', '')), 0, 30) 
-		placing '-' from 7) placing '-' from 14) placing '-' from 21), now(), now(), '???', 'COLUMN', '???');
+`INSERT INTO campaigndiagramdefinition(id, uuid, changedate, creationdate, diagramid, diagramtype, diagramcaption)`
+	`VALUES (nextval('entity_seq'), overlay(overlay(overlay(`
+		`substring(upper(REPLACE(CAST(CAST(md5(CAST(random() AS text) || CAST(clock_timestamp() AS text)) AS uuid) AS text), '-', '')), 0, 30) `
+		`placing '-' from 7) placing '-' from 14) placing '-' from 21), now(), now(), '???', 'COLUMN', '???');`
 The column diagramid refers to the unique ID of the diagram in the database while diagramcaption is the actual caption that is displayed on the dashboard.
 
 The actual diagram definition needs to be inserted into the campaigndiagramseries column. If the diagram should also support percentages, the campaignseriestotal column needs to be filled. If the percentage-based diagram should be the default (toggling between total values and percentages can be done via the options icon on every diagram), percentagedefault has to be set to true.
 
-Diagram Series
+## Diagram Series
 A basic example of a diagram definition (campaigndiagramseries) would look like this:
 
-[
-  {"fieldId": "firstField", "formId": "exampleForm"},
-  {"fieldId": "secondField", "formId": "exampleForm", "caption": "short caption"},
-  {"fieldId": "thirdField", "formId": "exampleForm"}
-]
+`[`
+  `{"fieldId": "firstField", "formId": "exampleForm"},`
+  `{"fieldId": "secondField", "formId": "exampleForm", "caption": "short caption"},`
+  `{"fieldId": "thirdField", "formId": "exampleForm"}`
+`]`
 This diagram would display three series, one for each defined fieldId. The fieldId needs to match the ID of one of the fields specified in the JSON definition of the campaign form referenced in formId. Furthermore, it is possible to specify an optional caption that will be used to provide a shorter name that is displayed in the chart.
 
 In addition, it is possible to define stacks that individual series should belong to. The extended example would look like this:
 
-[
-  {"fieldId": "firstField", "formId": "exampleForm", "stack": "Stack 1"},
-  {"fieldId": "secondField", "formId": "exampleForm", "stack": "Stack 2"},
-  {"fieldId": "thirdField", "formId": "exampleForm", "stack": "Stack 3"}
-]
+`[`
+  `{"fieldId": "firstField", "formId": "exampleForm", "stack": "Stack 1"},`
+  `{"fieldId": "secondField", "formId": "exampleForm", "stack": "Stack 2"},`
+  `{"fieldId": "thirdField", "formId": "exampleForm", "stack": "Stack 3"}`
+`]`
 The first two fields would now be shown in one stack, while the third field would be moved to a second stack. The name of the stack is also the text that is displayed in the diagram.
 
 It is also possible to define specific colors for the series. The extended example would look like this:
 
-[
-  {"fieldId": "firstField", "formId": "exampleForm", "stack": "Stack 1", "color":"#003300"},
-  {"fieldId": "secondField", "formId": "exampleForm", "stack": "Stack 2", "color":"#FF00FF"},
-  {"fieldId": "thirdField", "formId": "exampleForm", "stack": "Stack 3", "color":"#000000"}
-]
+`[`
+  `{"fieldId": "firstField", "formId": "exampleForm", "stack": "Stack 1", "color":"#003300"},`
+  `{"fieldId": "secondField", "formId": "exampleForm", "stack": "Stack 2", "color":"#FF00FF"},`
+  `{"fieldId": "thirdField", "formId": "exampleForm", "stack": "Stack 3", "color":"#000000"}`
+`]`
 The color should be defined as rgb using hexadecimal color codes (e.g. #FF0000 is red, see https://www.w3schools.com/colors/colors_picker.asp).
 
-Percentage Diagrams
+## Percentage Diagrams
 A basic example of the definition of a diagram showing percentages (campaignseriestotal) would look like this:
 
 [{
@@ -51,78 +51,65 @@ The definitions of percentage diagrams also support stacks. These have to match 
 
 An alternative way of presenting percentage values is to use the number of existing forms instead of the value of a specific field as the denominator. This can be used together with fields of the "YesNo" type in order to show in how many of these forms the value "Yes" or "No" has been selected.
 
-Take this campaigndiagramseries as an example:
+_Take this campaigndiagramseries as an example:_
 
-[
-  {"fieldId": "exampleField", "formId": "exampleForm", "referenceValue": true}
-]
+`[`
+  `{"fieldId": "exampleField", "formId": "exampleForm", "referenceValue": true}`
+`]`
 This series shows the number of forms where the exampleField, which is of type "YesNo", has been set to "Yes" (specified by "true" in the referenceValue parameter).
 
 The corresponding definition of the campaignseriestotal column would look like this:
 
-[{
-  "formId": "exampleForm"
-}]
+`[{`
+  `"formId": "exampleForm"`
+`}]`
 As you can see, only a formId, no fieldId is needed in this case. With this definition, the percentage diagram will display in how many out of the total number of existing forms of this type the field defined above has been set to the reference value, also defined above.
 
-Using population data
+## Using population data
 You can also rely on population data as reference value for percentage diagrams. In order for this to work you have to import population data for regions and districts into the system using the population view in the SORMAS configuration user interface.
 
-[
-  {"populationGroup":"AGE_0_4"}
-]
+`[`
+  `{"populationGroup":"AGE_0_4"}`
+`]`
 Translations
 Campaign diagrams can be translated to every language that is supported by SORMAS. To do this, JSON needs to be specified in the campaigndiagramtranslations column. A basic translation definition would look like this:
 
-[
-  {
-    "languageCode": "de_DE",
-    "diagramCaption": "German translation of diagram caption",
-    "stackCaptions": [
-      {
-        "elementId": "firstStackName",
-        "caption": "German translation of first stack caption"
-      },
-      {
-        "elementId": "secondStackName",
-        "caption": "German translation of second stack caption"
-      }
-    ],
-    "seriesNames": [
-      {
-        "elementId": "formIdfirstFieldId",
-        "caption": "German translation of first series name"
-      },
-      {
-        "elementId": "formIdsecondFieldId",
-        "caption": "German translation of second series name"
-      }
-    ]
-  }
-]
+`[`
+  `{`
+    `"languageCode": "de_DE",`
+    `"diagramCaption": "German translation of diagram caption",`
+    `"stackCaptions": [`
+      `{`
+        `"elementId": "firstStackName",`
+        `"caption": "German translation of first stack caption"`
+      `},`
+      `{`
+        `"elementId": "secondStackName",`
+        `"caption": "German translation of second stack caption"`
+      `}`
+    `],`
+    `"seriesNames": [`
+      `{`
+        `"elementId": "formIdfirstFieldId",`
+        `"caption": "German translation of first series name"`
+      `},`
+      `{`
+        `"elementId": "formIdsecondFieldId",`
+        `"caption": "German translation of second series name"`
+      `}`
+    `]`
+  `}`
+`]`
 The languageCode attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The diagramCaption attribute is the translation of the diagram caption. The stackCaptions and seriesNames attributes expect a list of translations, each of which need to specify an elementId and a caption. For stackCaptions the elementId is the stack name, while for seriesNames is obtained by concatenating formId and fieldId, which are the ids of the form and of the translated field in the form. The translated caption supports basic HTML elements.
 
- Pages 17
-Find a Page…
-Home
-Adding a New Disease
-Adding a New Field to an Entity
-Adding Disease Variants to a SORMAS Server
-Configuring a Server Purely for Campaign Management
-Creating a SORMAS2SORMAS Certificate
-Creating Diagram Definitions for Campaigns
-Introduction
-Diagram Series
-Percentage Diagrams
-Using population data
-Translations
-Creating Form Definitions for Campaigns
-Customizable Enumerations
-Customizing the Login and About Pages
-Customizing the Name and Icon of the Android App
-Development and Review Checklist
-Duplicate Detection Mechanism
-Feature Configuration Options
-Release Workflow
-Clone this wiki locally
+## New Features
+### Support for population age group as card data
+Just like the way we configure the diagram series, when using card type, we can now specify population age group as data i.e.
+`[`
+  `{"populationGroup":"AGE_0_4"}`
+`]`
+
+### Support for Card Chart type Data
+
+### Support for Additional Chart Types
 https://github.com/hzi-braunschweig/SORMAS-Project.wiki.git
