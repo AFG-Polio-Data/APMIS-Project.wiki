@@ -114,4 +114,4 @@ Just like the way we configure the diagram series, when using card type, we can 
 ### Support for Card Chart type Data
 
 ### Support for Additional Chart Types
-https://github.com/hzi-braunschweig/SORMAS-Project.wiki.git
+https://github.com/hzi-braunschweig/APMIS-Project.wiki.git
