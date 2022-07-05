@@ -106,12 +106,23 @@ The languageCode attribute defines the locale the translation is for and needs t
 
 ## New Features
 ### Support for population age group as card data
-Just like the way we configure the diagram series, when using card type, we can now specify population age group as data i.e.
+Just like the way we configure the diagram series, when using card type, we can now specify population age group as card chart data i.e.
 `[`
   `{"populationGroup":"AGE_0_4"}`
 `]`
 
-### Support for Card Chart type Data
 
-### Support for Additional Chart Types
+### Support for Additional Card Chart Types
+We have added the following charts to the dashboard:
+1. Bar Chart
+2. Pie & Donut Chart
+3. Nested Doughnut
+4. Column Chart
+5. Line Plots
+6. Area
+7. Scatter
+
+All these can be set by stipulating the correspondent type in chart type column of the campaign form definition table on the database 
+Example: PIE = piechart, AREA=area, LINE= line, DOUGHNUT=doughnut, LINE=line BAR=bar. etc.
+
 https://github.com/hzi-braunschweig/APMIS-Project.wiki.git
