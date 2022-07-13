@@ -148,25 +148,33 @@ An expression can contain math operators (+, -, ..) and logic operators (e.g. ''
 ````
 See [Spring Expression Language (SpEL)](https://docs.spring.io/spring-framework/docs/5.3.2/reference/html/core.html#expressions-operators) for more information.
 
+### Logical Checks
+To allow users to continue submitting a form i.e overriding data validation. Administrators are required to add the keyword: warnOnError.
+ . A basic logical check would look like this:
+
+````
+{
+	"type": "number",
+	"id": "missedChildren",
+	"caption":"Total number of missed children (based on recall and FM)",
+	"styles": ["row"],
+	"important": true,
+        "warnOnError": true
+  }
+
+
+````
 ### Translations
 Campaign forms can be translated to every language that is supported by SORMAS. To do this, JSON needs to be specified in the campaignformtranslations column. A basic translation definition would look like this:
 
 ````
-[
-  {
-    "languageCode": "en_AF",
-    "translations": [
-      {
-        "elementId": "firstFieldId",
-        "caption": "German translation of the caption"
-      },
-      {
-        "elementId": "secondFieldId",
-        "caption": "German translation of the caption"
-      }
-    ]
+ {
+	"type": "number",
+	"id": "missedChildren",
+	"caption":"Total number of missed children (based on recall and FM)",
+	"styles": ["row"],
+	"important": true
   }
-]
 ````
 The * *languageCode* * attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The * *translations* * attribute expects a list of translations, each of which need to specify the * *elementId, which is the id of the translated field in the form, and a translated * ** *caption* * that supports basic HTML elements.
 
