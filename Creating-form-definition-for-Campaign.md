@@ -83,7 +83,7 @@ Form fields can be set as required to make sure the form cannot be submitted wit
 ```` 
 
 #### "Setting Default value"
-Default values can be set to default to make sure the field has a value when the form is to be filled. This is done by setting the default value field based on the user value:
+Default values can be set to default to make sure the field has a value when the form is to be filled. This is done by setting the default value field in the JSON:
 ````
 "defaultvalue":"32"
 ```` 
@@ -154,6 +154,31 @@ An expression can contain math operators (+, -, ..) and logic operators (e.g. ''
 ````
 See [Spring Expression Language (SpEL)](https://docs.spring.io/spring-framework/docs/5.3.2/reference/html/core.html#expressions-operators) for more information.
 
+### Enable the Expression field for User input
+Expression fields are disabled by default to disallow user from interfering with the pre-calculations. However, if the admin wishes to allow the user to override such calculations. The ignoredisabled command could be used.
+An enabled expression field will look like this:
+````
+"ignoredisabled": true
+````
+
+### Setting Range field dynamically 
+To allow admin to set the system to check minimum and maximum range programatically based on the data entered by user i.e validating data to check minimum or maximum range. 
+A basic dynamic range field would look like this modification while resolving issue #70 :
+
+````
+
+"constraints":[
+         "expression"
+      ],
+      "expression":"((Field 1 + Field 2 + Field 3) <= maxRangeField) ? (thisField * 1) : 0",
+      "styles":[
+         "col-6"
+      ]
+   }
+
+
+````
+
 ### Logical Checks
 To allow users to continue submitting a form i.e overriding data validation. Administrators are required to add the keyword: warnOnError.
  . A basic logical check would look like this:
@@ -170,6 +195,7 @@ To allow users to continue submitting a form i.e overriding data validation. Adm
 
 
 ````
+
 ### Translations
 Campaign forms can be translated to every language that is supported by SORMAS. To do this, JSON needs to be specified in the campaignformtranslations column. A basic translation definition would look like this:
 
