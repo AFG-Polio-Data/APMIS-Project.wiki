@@ -59,7 +59,12 @@ The type defines the basic functionalities of the field: whether it expects user
 * *decimal* : A field that allows only decimal numbers.
 
 #### "options"
-The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types. The options provide definite values to be selected by the user. 
+The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types. The options provide definite values to be selected by the user. This values must be set in K,V i.e Key and Caption format eg 
+````
+
+"options": [{"key":"yes","caption":"Yes"}, {"key":"no","caption":"No"}]
+
+````
 
 #### "id"
 The ID of the field that is used to reference it in other fields and to provide translations. This attribute must be specified for all fields and 
