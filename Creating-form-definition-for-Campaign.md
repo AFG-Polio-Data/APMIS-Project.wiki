@@ -82,6 +82,12 @@ Form fields can be set as required to make sure the form cannot be submitted wit
 "important":"true"
 ```` 
 
+#### "Setting Default value"
+Default values can be set to default to make sure the field has a value when the form is to be filled. This is done by setting the default value field based on the user value:
+````
+"defaultvalue":"32"
+```` 
+
 #### "styles"
 Optional attribute that can be used to change the visual appearance of the field. Multiple styles can be specified at once. The expected notation is `["style1", "style2"]`. 
 Campaign forms use a grid system with 12 columns. By default, text and number fields take 4 columns (so 1/3rd of the width) and yes-no fields take the full width of a row.
