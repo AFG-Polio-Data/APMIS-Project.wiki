@@ -106,6 +106,13 @@ The supported values are:
 #### "dependingOn" and "dependingOnValues"
 Allows to make the visibility of the field conditional on the value of another field in the same form. dependingOn expects the ID of the other field, dependingOnValues expects a list of values. If the field specified in dependingOn contains one of these values, the field for which this attribute is specified is made visible; otherwise it's hidden. The expected notation for dependingOnValues is `["dependingOnValues": ["yes"]`.
 
+#### "Permanently hide extra field"
+To permanently hide a field, the admin can use depend on value and reference a label. A dependOnValue field will look like this:
+````
+"dependingOnValues": ["no"]
+
+```` 
+
 #### "min" and "max"
 The min and max parameters are used to pass minimum and maximum input values for the RANGE type.
 
@@ -200,6 +207,21 @@ To allow users to continue submitting a form i.e overriding data validation. Adm
 
 
 ````
+
+### Logical check dependency on two Yes-No fields
+To enable expression on fields whereby you still want the user to be able to make some decision based on conditions. Admin can add ignoredisable key words to enable a pre calculated field. A basic logical check condition would look like this:
+
+````
+  {
+	"ignoredisable":"true",
+        "expression":"(poorlyCoveredArea != false) ? null : false"
+  }
+
+
+````
+
+In the above example, if poorlyCoveredArea is not NO, this field will be editable by the user.
+For more information refer to #240
 
 ### Translations
 Campaign forms can be translated to every language that is supported by SORMAS. To do this, JSON needs to be specified in the campaignformtranslations column. A basic translation definition would look like this:
