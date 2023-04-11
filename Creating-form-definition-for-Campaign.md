@@ -78,6 +78,33 @@ The * *readonly* * keyword can be used to define an attribute as a read-only, an
     "caption": "Caption of the readonly field"
   }
 ````
+#### "Village Code"
+This field automatically populates the village code. 
+````
+{"type": "number",
+"id": "Villagecode",
+"caption": 
+"This field automatically populates the village code"
+}
+````
+#### "Using Population Data in form"
+The code below must be in the top of any form that uses population as a numerator or denominator called within the expression calculatable fields.
+```` 
+{     "type": "number",    
+ "id": "PopulationGroup_0_4",     
+"caption":  
+"This field automatically populates the district population data"
+ }
+````
+
+#### "Permanently hide extra field"
+To permanently hide a field, please include a dependingOn and a dependingOnValue relating to a valid field but invalid value(value that cannot be achievable) A dependOnValue field will look like this:
+````
+"dependingOn": "numberOfVial"
+"dependingOnValues": ["no"]
+
+````
+
 #### "caption"
 The default caption for the field. Supports basic HTML tags, e.g. headline tags, line breaks, bold, italic, underline, etc.
 
@@ -106,12 +133,7 @@ The supported values are:
 #### "dependingOn" and "dependingOnValues"
 Allows to make the visibility of the field conditional on the value of another field in the same form. dependingOn expects the ID of the other field, dependingOnValues expects a list of values. If the field specified in dependingOn contains one of these values, the field for which this attribute is specified is made visible; otherwise it's hidden. The expected notation for dependingOnValues is `["dependingOnValues": ["yes"]`.
 
-#### "Permanently hide extra field"
-To permanently hide a field, the admin can use depend on value and reference a label. A dependOnValue field will look like this:
-````
-"dependingOnValues": ["no"]
 
-```` 
 
 #### "min" and "max"
 The min and max parameters are used to pass minimum and maximum input values for the RANGE type.
