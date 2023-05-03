@@ -119,6 +119,60 @@ Default values can be set to default to make sure the field has a value when the
 ````
 "defaultvalue":"32"
 ```` 
+#### "Aggregation of form via API."
+
+To  obtain agggregated data from campaign forms via api, user is required to connect to the REST API server to access aggregated data in csv format.  
+url: <apmis-url>/sormas-rest/apmisrestserver/aggregateCampaignCSV/<campaignUuid>
+
+This above url will provide a resulting CSV format of the aggregate data based on the campaignUuid provided on the URL.
+
+#### "Campaign Page"
+
+Associate Campaign
+The associate campaign tab is populated by the population data. When a population for any district is imported under Campaign population. The region area under associate campaign is then populated. When a checkbox for a particular province is checked and then saved, the data for the selected province is immediately populated to dashboard.
+
+#### "Open/Close/Publish Campaign Data"
+- Campaign can be closed for data entry but cannot be archived by clicking the close/open button.
+
+- Post campaign data can be publish by the admin by clicking publish and unpublish
+
+
+#### "Expiry dates for forms"
+
+Forms within campaigns now have expiry date. It is mandatory for an expiry date to be set when defining a form. 
+The expiry date detects when the campaign ends. If a campaign starts on the 1st of april and ends on the 6th of april, datas will no longer be collected for that particular form
+daysexpired
+
+campaignFormMeta
+
+````
+  {
+    "type": "text",
+    "id": "firstFieldId",
+    "daysExpired": "02-06"
+  }
+
+
+````
+
+#### "Adding Year to Dashboard and Campaign pages"
+Adding Year dropdown to Dashboard and Campaign pages for limiting campaign selection based on year.
+If user doesn't select a year from the Year dropdown filter, Campaigns dropdown contains all campaigns.
+When user select a year from the Year dropdown filter, only campaigns from that year will be listed in Campaign dropdown.
+
+
+#### "Modification of charts using population data."
+
+Cards can be tweaked by colors on dashboard, pop data can be added to cards, the colors of charts can be changed.
+
+````
+  {
+    "type": "text",
+    "id": "firstFieldId",
+    "colors": "red"
+  }
+
+````
 
 #### "styles"
 Optional attribute that can be used to change the visual appearance of the field. Multiple styles can be specified at once. The expected notation is `["style1", "style2"]`. 
