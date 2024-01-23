@@ -1,4 +1,4 @@
-https://github.com/hzi-braunschweig/SORMAS-Project/wiki/Creating-Diagram-Definitions-for-Campaigns
+
 ## Introduction
 The Campaign module of SORMAS supports basic diagrams that can be displayed on the Campaign Dashboard and that are defined using the JSON format. As with campaign form definitions, there is currently no user interface to insert these diagrams into the database. Instead, the following script can be used to do so manually:
 
@@ -51,9 +51,9 @@ An alternative way of presenting percentage values is to use the number of exist
 _Take this campaigndiagramseries as an example:_
 
 `[`
-  `{"fieldId": "exampleField", "formId": "exampleForm", "referenceValue": true}`
+  `{"fieldId": "exampleField_true", "formId": "exampleForm"}`
 `]`
-This series shows the number of forms where the exampleField, which is of type "YesNo", has been set to "Yes" (specified by "true" in the referenceValue parameter).
+This series shows the number of forms where the exampleField, which is of type "YesNo", has been set to "Yes" (specified by "_true" added to the field id).
 
 The corresponding definition of the campaignseriestotal column would look like this:
 
@@ -97,7 +97,14 @@ Campaign diagrams can be translated to every language that is supported by SORMA
     `]`
   `}`
 `]`
+## Counting YesNo in Diagrams
+To count YesNo we simply need to add _true or _false to the field id of the correspondent data been retrived.
 
+_Take this campaigndiagramseries as an example:_
+
+`[`
+  `{"fieldId": "exampleField_true", "formId": "exampleForm"}`
+`]`
 ## Language
 The languageCode attribute defines the locale the translation is for and needs to match one of the locales supported by SORMAS. The diagramCaption attribute is the translation of the diagram caption. The stackCaptions and seriesNames attributes expect a list of translations, each of which need to specify an elementId and a caption. For stackCaptions the elementId is the stack name, while for seriesNames is obtained by concatenating formId and fieldId, which are the ids of the form and of the translated field in the form. The translated caption supports basic HTML elements.
 
