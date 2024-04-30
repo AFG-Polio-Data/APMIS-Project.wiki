@@ -1,4 +1,4 @@
-Using R to handle your ETL (Extract, Transform, and Load) processes and then storing the transformed data in PostgreSQL for visualization with amCharts is a great choice, especially with R's robust data manipulation packages. Here’s a step-by-step guide to setting up your workflow:
+Using R to handle your ETL (Extract, Transform, and Load) processes and then storing the transformed data in PostgreSQL for visualization with amCharts is my recommended choice, especially with R's robust data manipulation packages. Here’s a step-by-step guide to setting up the workflow:
 
 ### 1. **Set Up PostgreSQL Database**
 Ensure your PostgreSQL database is ready, with all the necessary permissions and configurations. You will need to create a new table where the transformed data will be stored.
