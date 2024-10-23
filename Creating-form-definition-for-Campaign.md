@@ -456,3 +456,60 @@ An example JSON definition to collect data on missed children for vaccination ca
 	"dependingOnValues": ["yes"]
 }]
 ````
+
+
+## Handling Null Values in Numerical Calculations
+When working with numerical fields that might be null, it's crucial to implement proper null-checking to ensure accurate calculations. The primary approach uses conditional logic to substitute null values with zeros while preserving non-null values.
+
+### Basic Syntax
+The fundamental pattern for handling a potentially null field is:
+
+````
+"(field1 != null ? field1 : 0)"
+
+````
+This ternary expression:
+
+* Returns the field's value if it's not null
+* Returns 0 if the field is null
+
+### Multiple Field Calculations
+When calculating across multiple fields, apply the null check to each field:
+
+````
+"(field1 != null ? field1 : 0) + (field2 != null ? field2 : 0) + .... + (fieldN... != null ? fieldN... : 0)"
+
+````
+### Practical Example
+
+````
+[
+  {
+   "type": "number",
+    "id": "TotalVials_day1",
+    "caption": "Total Vials Used Day 1"
+  },
+  {
+   "type": "number",
+    "id": "TotalVials_day2",
+    "caption": "Total Vials Used Day 2"
+  },
+  {
+   "type": "number",
+    "id": "TotalVials_day4",
+    "caption": "Total Vials Used Day 4"
+  },
+  {
+   "type": "number",
+    "id": "TotalNumberOfVials_day1_4",
+    "caption": "Total Vials Used Day 1 - 4",
+    "expression": "(TotalVials_day1 != null ? TotalVials_day1 : 0) + (TotalVials_day2 != null ? TotalVials_day2 : 0) + (TotalVials_day3 != null ? 
+     TotalVials_day3 : 0) + (TotalVials_day4 != null ? TotalVials_day4 : 0)"
+  }
+]
+
+````
+In this example:
+* Each day's vials are defined as separate number fields
+* The total calculation handles null values for any day
+* The result will be the sum of all non-null values, with null values counted as 0
