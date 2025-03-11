@@ -72,5 +72,13 @@ The Administrative Divisions History API provides access to the historical recor
 | Endpoint | Parameter| Description |
 | :--- | :--- |:--- |
 |/apmisrestserver/areas/areaHistory|  | This endpoint retrieves the complete modification history for all regions identified|
+|/apmisrestserver/areas/areaHistory?getAreaHistory={uuid} | Region UUID | This endpoint retrieves the complete modification history for a specific regions identified|
+|/apmisrestserver/regions/provincesHistory|  | This endpoint retrieves the complete modification history for all provinces identified|
+|/apmisrestserver/regions/provincesHistory?getProvinceHistory={uuid} | Province UUID | This endpoint retrieves the complete modification history for a specific province identified|
+|/apmisrestserver/districts/districtsHistory|  | This endpoint retrieves the complete modification history for all districts identified|
+|/apmisrestserver/districts/districtsHistory?getDistrictHistory={uuid} | District UUID | This endpoint retrieves the complete modification history for a specific district identified|
+|/apmisrestserver/communities/clustersHistory|  | This endpoint retrieves the complete modification history for all clusters identified|
+|/apmisrestserver/communities/clustersHistory?getClusterHistory={uuid} |  Cluster UUID  | This endpoint retrieves the complete modification history for a specific cluster identified|
+
 
 The `/v1/campaigns` is the starting point for all requests.
