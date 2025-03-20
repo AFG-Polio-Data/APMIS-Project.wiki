@@ -60,10 +60,12 @@ The following endpoints are available in this version
 
 | Endpoint | Parameter| Description |
 | :--- | :--- |:--- |
-| /v1/campaigns| |return a list of all active campaigns |
-| /v1/campaigns/{uuid}| Campaign uuid `Long` | return the campaign information a campaign|
-| /v1/campaigns/{uuid}/forms| Campaign uuid `Long` | return the campaign form metas of the campaign |
-| /v1/campaigns/{campaign_uuid}/forms/{form_uuid} | Campaign uuid `Long`, Form uuid `Long` | return all campaign form data of a form associated with the campaign|
+| /campaigns| |return a list of all active campaigns |
+| /campaigns/{uuid}| Campaign uuid `Long` | return the campaign information a campaign|
+| /campaigns/{uuid}/forms| Campaign uuid `Long` | return the campaign form metas of the campaign |
+| /campaigns/{campaign_uuid}/forms/{form_uuid} | Campaign uuid `Long`, Form uuid `Long` | return all campaign form data of a form associated with the campaign|
+
+The `/v1/campaigns` is the starting point for all requests.
 
 ## Fetching Geographical Units History
 
@@ -71,14 +73,12 @@ The following endpoints are available in this version
 The Administrative Divisions History API provides access to the historical records of changes made to various geographical administrative units (provinces and districts). These endpoints track the chronological evolution of administrative divisions, capturing modifications such as name changes, status updates, and other administrative edits.
 | Endpoint | Parameter| Description |
 | :--- | :--- |:--- |
-|/apmisrestserver/areas/areaHistory|  | This endpoint retrieves the complete modification history for all regions identified|
-|/apmisrestserver/areas/areaHistory?getAreaHistory={uuid} | Region UUID | This endpoint retrieves the complete modification history for a specific regions identified|
-|/apmisrestserver/regions/provincesHistory|  | This endpoint retrieves the complete modification history for all provinces identified|
-|/apmisrestserver/regions/provincesHistory?getProvinceHistory={uuid} | Province UUID | This endpoint retrieves the complete modification history for a specific province identified|
-|/apmisrestserver/districts/districtsHistory|  | This endpoint retrieves the complete modification history for all districts identified|
-|/apmisrestserver/districts/districtsHistory?getDistrictHistory={uuid} | District UUID | This endpoint retrieves the complete modification history for a specific district identified|
-|/apmisrestserver/communities/clustersHistory|  | This endpoint retrieves the complete modification history for all clusters identified|
-|/apmisrestserver/communities/clustersHistory?getClusterHistory={uuid} |  Cluster UUID  | This endpoint retrieves the complete modification history for a specific cluster identified|
+|/areas/areaHistory|  | This endpoint retrieves the complete modification history for all regions identified|
+|/areas/areaHistory?getAreaHistory={uuid} | Region UUID | This endpoint retrieves the complete modification history for a specific regions identified|
+|/regions/provincesHistory|  | This endpoint retrieves the complete modification history for all provinces identified|
+|/regions/provincesHistory?getProvinceHistory={uuid} | Province UUID | This endpoint retrieves the complete modification history for a specific province identified|
+|/districts/districtsHistory|  | This endpoint retrieves the complete modification history for all districts identified|
+|/districts/districtsHistory?getDistrictHistory={uuid} | District UUID | This endpoint retrieves the complete modification history for a specific district identified|
+|/communities/clustersHistory|  | This endpoint retrieves the complete modification history for all clusters identified|
+|/communities/clustersHistory?getClusterHistory={uuid} |  Cluster UUID  | This endpoint retrieves the complete modification history for a specific cluster identified|
 
-
-The `/v1/campaigns` is the starting point for all requests.
