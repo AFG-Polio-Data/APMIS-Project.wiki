@@ -82,3 +82,13 @@ The Administrative Divisions History API provides access to the historical recor
 |/communities/clustersHistory|  | This endpoint retrieves the complete modification history for all clusters identified|
 |/communities/clustersHistory?getClusterHistory={uuid} |  Cluster UUID  | This endpoint retrieves the complete modification history for a specific cluster identified|
 
+
+## Form Versioning
+
+## Overview
+The Campaign Forms Versions API provides access to the historical records of changes made to various campaign forms. These endpoints track the chronological evolution of campaign forms per edit/update, capturing modifications such as duplication and update.
+
+| Endpoint | Parameter| Description |
+| :--- | :--- |:--- |
+|/campaignFormMeta/getFormMetaHistory|  | This endpoint retrieves the complete modification history for all campaign forms identified|
+|/campaignFormMeta/getFormMetaHistory?getFormMetaHistoryByUuid={uuid} | Campaign Form Meta UUID | This endpoint retrieves the complete modification history for a specific campaign formm identified|
