@@ -92,3 +92,15 @@ The Campaign Forms Versions API provides access to the historical records of cha
 | :--- | :--- |:--- |
 |/campaignFormMeta/getFormMetaHistory|  | This endpoint retrieves the complete modification history for all campaign forms identified|
 |/campaignFormMeta/getFormMetaHistory?getFormMetaHistoryByUuid={uuid} | Campaign Form Meta UUID | This endpoint retrieves the complete modification history for a specific campaign formm identified|
+
+
+
+## Record Versioning
+
+## Overview
+The Campaign Forms Data Record Versions API provides access to the historical records of changes made to various campaign data forms. These endpoints track the changes made to a campaign forms per edit/update, capturing modifications such as formvalues, and geographical unit changes, published and verified statuses e.t.c.
+
+| Endpoint | Parameter| Description |
+| :--- | :--- |:--- |
+|/campaignFormData/formDataHistory|  | This endpoint retrieves the complete modification history for all campaign forms identified|
+|/campaignFormMeta/formDataHistory?getRecordHistory={uuid} | Campaign Form Meta UUID | This endpoint retrieves the complete modification history for a specific campaign formm identified|
