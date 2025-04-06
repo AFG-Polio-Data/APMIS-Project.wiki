@@ -513,3 +513,19 @@ In this example:
 * Each day's vials are defined as separate number fields
 * The total calculation handles null values for any day
 * The result will be the sum of all non-null values, with null values counted as 0
+
+
+#### "eTazkira Number"
+The Tazkira Number (also referred to as eTazkiraNo) is a unique identifier for individuals, introduced as part of the modernization of civil identity documentation. It's a number which must follow the 11-digit format, separated by hyphens 
+````
+{"type": "text",
+"id": "eTazkiraNo",
+"caption": 
+"Enter 11 digit Tazkira No for Field to format Input"
+}
+````
+
+In this example:
+* The type of the field is defined as a Text
+* The id of the field is defined as "eTazkiraNo"
+* The input format would automatically generated when 11 digits is provided.
