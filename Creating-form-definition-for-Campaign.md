@@ -515,8 +515,9 @@ In this example:
 * The result will be the sum of all non-null values, with null values counted as 0
 
 
-#### "eTazkira Number"
+## Handling eTazkira Number input format
 The Tazkira Number (also referred to as eTazkiraNo) is a unique identifier for individuals, introduced as part of the modernization of civil identity documentation. It's a number which must follow the 11-digit format, separated by hyphens 
+
 ````
 {"type": "text",
 "id": "eTazkiraNo",
