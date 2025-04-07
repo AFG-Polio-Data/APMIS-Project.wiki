@@ -113,6 +113,5 @@ The Campaign Forms Data Record Versions API provides access to the historical re
 
 | Endpoint | Parameter| Description |
 | :--- | :--- |:--- |
-|/apmisrestserver/formdatahistory|  | This endpoint retrieves the complete modification history for all campaign forms identified|
-|/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}&getRecordHistory={uuids} | Index (Offset), Size(Maximum Result Size) , Uuids(Single record or Multiple record uuids(s) | This endpoint retrieves the complete modification history for campaign form records as well as 
- one or more identified records using their uuids|
+|/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}| Index (Offset), Size(Maximum Result Size) | This endpoint retrieves the complete modification history for all campaign forms identified within the maximum fetch size|
+|/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}&getRecordHistory={uuids} | Index (Offset), Size(Maximum Result Size) , Uuids(Single record or Multiple record uuids(s) | This endpoint retrieves the complete modification history for campaign form records as well as one or more identified records using their uuids|
