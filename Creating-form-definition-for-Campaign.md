@@ -41,7 +41,17 @@ The type defines the basic functionalities of the field: whether it expects user
 		RANGE (requires max and min value)
 		DATE
 		DROPDOWN (requires options)
-		DECIMAL		
+		DECIMAL	
+		EMAIL
+		TIME
+		PHONE
+		LINEBREAK
+
+	
+
+
+	
+
 
 * *daywise* : A tab sheet field that can be used for categorising forms into days for form entry on multiple days. This field also requires an id and a closing daywise tag to indicate the end of the daywise forms.
 * *section* : Marks the beginning of a new section. This will add a background color to all fields within the section. Starting a new section will end the previous one. Background colors alternate between a lighter and a darker grey.  
@@ -57,6 +67,14 @@ The type defines the basic functionalities of the field: whether it expects user
 * *date* : Provides interface for the input of a date value in the standard dd/MM/YYYY format.
 * *dropdown* : A field that takes options inputs and allows users select a value from a dropdown list.
 * *decimal* : A field that allows only decimal numbers.
+* *email* : A field that allows only email addresses.
+* *time* : A field that allows only Time inputs.
+* *phone* : A field that allows only phone numbers.
+* *linebreak* : A field that allows breaking form layout into a new line.
+
+
+
+
 
 #### "options"
 The options field is used to pass options for RADIO, DROPDOWN and CHECKBOX types. The options provide definite values to be selected by the user. This values must be set in K,V i.e Key and Caption format eg 
