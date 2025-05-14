@@ -548,3 +548,21 @@ In this example:
 * The type of the field is defined as a Text
 * The id of the field is defined as "eTazkiraNo"
 * The input format would automatically generated when 11 digits is provided.
+
+## Line Break
+The Line break element is used to insert a visual break in the form layout. It doesn't collect any data but serves as a structural element.
+````
+{
+  "type": "linebreak",
+  "id": "section1Break"
+}
+
+````
+Properties
+
+type: "linebreak" (required) - Defines this as a line break element
+id: String (optional in general, but required when using the form builder) - Unique identifier for the element
+
+Implementing Line Breaks
+When generating the form element with the form builder, the "id" field would be required even though it's not functionally necessary for line breaks in most implementations. This helps maintain consistency in the form builder interface and element tracking system.
+Note that line breaks are purely presentational and do not collect or store any data.
