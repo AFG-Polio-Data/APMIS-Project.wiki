@@ -102,16 +102,6 @@ The Campaign Forms Data Record Versions API provides access to the historical re
 
 | Endpoint | Parameter| Description |
 | :--- | :--- |:--- |
-|/campaignFormData/formDataHistory|  | This endpoint retrieves the complete modification history for all campaign forms identified|
-|/campaignFormMeta/formDataHistory?getRecordHistory={uuid} | Campaign Form Meta UUID | This endpoint retrieves the complete modification history for a specific campaign formm identified|
-
-
-## Record Versioning V2
-
-## Overview
-The Campaign Forms Data Record Versions API provides access to the historical records of changes made to various campaign data forms. These endpoints track the changes made to a campaign forms per edit/update, capturing modifications such as formvalues, and geographical unit changes, published and verified statuses e.t.c.
-
-| Endpoint | Parameter| Description |
-| :--- | :--- |:--- |
 |/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}| Index (Offset), Size(Maximum Result Size) | This endpoint retrieves the complete modification history for all campaign forms identified within the maximum fetch size|
 |/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}&getRecordHistory={uuids} | Index (Offset), Size(Maximum Result Size) , Uuids(Single record or Multiple record uuids(s) | This endpoint retrieves the complete modification history for campaign form records as well as one or more identified records using their uuids|
+|/apmisrestserver/formdatahistorycount?getRecordHistoryCount={uuid(s)}|Uuids (uuid) | Returns records counts for all records and returns the count of record when provided with the uuid query parameter. uuid are to be seperated by comma ","|
