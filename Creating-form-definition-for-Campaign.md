@@ -46,6 +46,7 @@ The type defines the basic functionalities of the field: whether it expects user
 		TIME
 		PHONE
 		LINEBREAK
+                HINT
 
 	
 
@@ -71,6 +72,8 @@ The type defines the basic functionalities of the field: whether it expects user
 * *time* : A field that allows only Time inputs.
 * *phone* : A field that allows only phone numbers.
 * *linebreak* : A field that allows breaking form layout into a new line.
+* *hint* : A field helper text that guide users during data entry on data required by a field.
+
 
 
 
@@ -566,3 +569,19 @@ id: String (optional in general, but required when using the form builder) - Uni
 Implementing Line Breaks
 When generating the form element with the form builder, the "id" field would be required even though it's not functionally necessary for line breaks in most implementations. This helps maintain consistency in the form builder interface and element tracking system.
 Note that line breaks are purely presentational and do not collect or store any data.
+
+
+## Hint
+A Hint is a helper text displayed below a form fields. It provides users with additional guidance on the type of information expected in a particular field, helping to improve data quality and reduce entry errors.
+````
+{
+  "type": "text",
+  "id": "Surveyor",
+  "caption": "Name of Surveyor",
+  "important": true,
+  "warnonerror": false,
+  "ignoredisable": false,
+  "hint": "Enter Surveyor's name here."
+}
+````
+The hint property is configured for individual form elements. When specified, its value is displayed directly beneath the corresponding input field in the user interface.
