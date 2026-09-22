@@ -105,3 +105,34 @@ The Campaign Forms Data Record Versions API provides access to the historical re
 |/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}| Index (Offset), Size(Maximum Result Size) | This endpoint retrieves the complete modification history for all campaign forms identified within the maximum fetch size|
 |/apmisrestserver/formdatahistory?fetchFromIndex={index}&fetchSize={size}&getRecordHistory={uuids} | Index (Offset), Size(Maximum Result Size) , Uuids(Single record or Multiple record uuids(s) | This endpoint retrieves the complete modification history for campaign form records as well as one or more identified records using their uuids|
 |/apmisrestserver/formdatahistorycount?getRecordHistoryCount={uuid(s)}|Uuids (uuid) | Returns records counts for all records and returns the count of record when provided with the uuid query parameter. uuid are to be seperated by comma ","|
+
+
+# Campaign Form Data API
+
+The **Campaign Form Data API** provides access to campaign form data records. It supports paginated retrieval of records and optional filtering by **Campaign UUID** and **Campaign Form UUID**, allowing clients to retrieve data for a specific campaign, a specific form, or both.
+
+| **Endpoint** | **Parameters** | **Description** |
+|---|---|---|
+| `/apmisrestserver/campaignformdata?fetchDataFromIndex={index}&dataFetchSize={size}&includeArchived={true/false}` | Index (Offset), Size (Maximum Result Size), Include Archived | Retrieves campaign form data records based on the specified pagination and archive settings. |
+| `/apmisrestserver/campaignformdata?fetchDataFromIndex={index}&dataFetchSize={size}&includeArchived={true/false}&campaign_uuid={uuid}` | Index (Offset), Size (Maximum Result Size), Include Archived, Campaign UUID | Retrieves campaign form data records associated with the specified campaign UUID. |
+| `/apmisrestserver/campaignformdata?fetchDataFromIndex={index}&dataFetchSize={size}&includeArchived={true/false}&campaignForm_uuid={uuid}` | Index (Offset), Size (Maximum Result Size), Include Archived, Campaign Form UUID | Retrieves campaign form data records associated with the specified campaign form UUID. |
+| `/apmisrestserver/campaignformdata?fetchDataFromIndex={index}&dataFetchSize={size}&includeArchived={true/false}&campaign_uuid={uuid}&campaignForm_uuid={uuid}` | Index (Offset), Size (Maximum Result Size), Include Archived, Campaign UUID, Campaign Form UUID | Retrieves campaign form data records matching both the specified campaign UUID and campaign form UUID. |
+
+## Query Parameters
+
+| **Parameter** | **Description** |
+|---|---|
+| `fetchDataFromIndex` | Specifies the starting index (offset) from which records should be retrieved. |
+| `dataFetchSize` | Specifies the maximum number of records to return. |
+| `includeArchived` | Determines whether archived campaign form data records should be included in the result. |
+| `campaign_uuid` | Optional campaign UUID used to filter records belonging to a specific campaign. |
+| `campaignForm_uuid` | Optional Campaign Form UUID used to filter records belonging to a specific campaign form. |
+
+## Example
+
+### Retrieve campaign form data for a specific campaign
+
+/apmisrestserver/campaignformdata?fetchDataFromIndex=0&dataFetchSize=100&includeArchived=false&campaign_uuid={campaignUuid}&campaignForm_uuid={campaignFormUuid}
+
+The campaign_uuid and campaignForm_uuid parameters are optional and can be used independently or together to narrow the returned campaign form data records.
+
