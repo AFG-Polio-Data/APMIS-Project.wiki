@@ -587,7 +587,7 @@ A Hint is a helper text displayed below a form fields. It provides users with ad
 The hint property is configured for individual form elements. When specified, its value is displayed directly beneath the corresponding input field in the user interface.
 
 
-## validatedtext
+## Validatedtext
 
 The validatedtext type is an auto-calculated, read-only text field that dynamically generates and displays string outputs (such as statuses, quality ratings, or categories) based on the evaluation of a SpEL expression. Unlike standard expression fields that perform mathematical calculations to return numbers, validatedtext uses conditional logic to output specific text based on the values of other fields in the form.
 
@@ -622,7 +622,6 @@ Example 1: Evaluating yes-no Fields (Boolean Logic)
 This form (districtpreparedness-provincial-form-yes-no.json) uses native yes-no fields for data collection. Notice how the expressions for PercentageQualityRating and ChecklistQualityRating evaluate fields like DocumentationFinalized and ChecklistF using boolean logic (e.g., DocumentationFinalized == true, ChecklistF == false).
 
 ````
-JSON
 [
   {
     "type": "label",
@@ -1155,5 +1154,510 @@ JSON
   }
 ]
 
+````
+
+Example 2: Evaluating dropdown Fields (String Logic)
+This form (FLWs Operation Kit Test.json) replaces the yes-no fields with dropdown options that require users to select 'Y' or 'N'. Notice how the validatedtext expressions adapt to this change by evaluating strings instead of booleans (e.g., DocumentationFinalized == 'Y', ChecklistF == 'N').
+
+
+````
+[
+  {
+    "type": "label",
+    "id": "DistrictPreparednessTitle-readonly",
+    "caption": "<h2>District Preparedness and Readiness — Provincial Level</h2>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "SelectionDetailsSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "SelectionDetailsLabel-readonly",
+    "caption": "<h3>Selection Readiness: District Detail</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "text",
+    "id": "Province",
+    "caption": "Province (auto)",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "text",
+    "id": "District",
+    "caption": "District (pick from list)",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "Stage1Status",
+    "caption": "Stage 1: Development & Submission",
+    "options": [
+      { "key": "Not Started", "caption": "Not Started", "order": "1" },
+      { "key": "In Progress", "caption": "In Progress", "order": "2" },
+      {
+        "key": "Submitted & Completed",
+        "caption": "Submitted & Completed",
+        "order": "3"
+      },
+      {
+        "key": "Submitted & Rejected",
+        "caption": "Submitted & Rejected",
+        "order": "4"
+      }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "Stage2Status",
+    "caption": "Stage 2: District Validation",
+    "options": [
+      { "key": "Not Started", "caption": "Not Started", "order": "1" },
+      { "key": "In Progress", "caption": "In Progress", "order": "2" },
+      {
+        "key": "Completed & Passed",
+        "caption": "Completed & Passed",
+        "order": "3"
+      },
+      {
+        "key": "Completed & Failed - Redo",
+        "caption": "Completed & Failed - Redo",
+        "order": "4"
+      }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "Stage3Status",
+    "caption": "Stage 3: Provincial Validation (Audit)",
+    "options": [
+      { "key": "Not Started", "caption": "Not Started", "order": "1" },
+      { "key": "In Progress", "caption": "In Progress", "order": "2" },
+      {
+        "key": "Completed & Passed",
+        "caption": "Completed & Passed",
+        "order": "3"
+      },
+      {
+        "key": "Completed & Failed - Redo",
+        "caption": "Completed & Failed - Redo",
+        "order": "4"
+      }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "DocumentationFinalized",
+    "caption": "Documentation finalized & signed (Y/N)",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "DistrictCommitteeSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "DistrictCommitteeLabel-readonly",
+    "caption": "<h3>District Committee (DC)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "DCPercentLocal",
+    "caption": "DC % local",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "DCPercentLiterate",
+    "caption": "DC % literate",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "DCPercentAdult",
+    "caption": "DC % ≥18",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "CommunityShuraSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "CommunityShuraLabel-readonly",
+    "caption": "<h3>Community Shura (CS)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentLocal",
+    "caption": "CS % local",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentLiterate",
+    "caption": "CS % literate",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentAdult",
+    "caption": "CS % ≥18",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentFemale",
+    "caption": "CS % female",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "VaccinatorSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "VaccinatorLabel-readonly",
+    "caption": "<h3>Vaccinators (Vacc)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccPercentLocal",
+    "caption": "Vacc % local",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccTeamsLiteratePercent",
+    "caption": "Vacc % teams with literate member",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccPercentAdult",
+    "caption": "Vacc % ≥18",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccPercentFemale",
+    "caption": "Vacc % female",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "SocialMobilizerSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "SocialMobilizerLabel-readonly",
+    "caption": "<h3>Social Mobilizers (SM)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentLocal",
+    "caption": "SM % local",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentLiterate",
+    "caption": "SM % literate",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentAge25Plus",
+    "caption": "SM % ≥25",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentFemale",
+    "caption": "SM % female",
+    "constraints": ["max=100", "min=0"],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "AssessmentResultSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "AssessmentResultLabel-readonly",
+    "caption": "<h3>Assessment Results</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "FieldValidationNoDiscrepancies",
+    "caption": "Field validation: no unresolved discrepancies (Y/N)",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "validatedtext",
+    "id": "PercentageQualityRating",
+    "caption": "Quality Rating (auto)",
+    "expression": "(District == null || District.trim().isEmpty()) ? '' : ((DocumentationFinalized == 'Y' && DCPercentLocal == 100 && DCPercentLiterate == 100 && DCPercentAdult == 100 && CSPercentLocal == 100 && CSPercentLiterate == 100 && CSPercentAdult == 100 && VaccPercentLocal == 100 && VaccTeamsLiteratePercent > 50 && VaccPercentAdult == 100 && SMPercentLocal == 100 && SMPercentLiterate == 100 && SMPercentAge25Plus == 100) ? (FieldValidationNoDiscrepancies == 'Y' ? (((CSPercentFemale + VaccPercentFemale + SMPercentFemale) / 3.0) > 50 ? 'Excellent' : 'Good') : 'Fair') : 'Poor')",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "validatedtext",
+    "id": "OverallStatus",
+    "caption": "Overall Status (auto)",
+    "expression": "(District == null || District.trim().isEmpty()) ? '' : ((Stage1Status == 'Submitted & Completed' && Stage2Status == 'Completed & Passed' && Stage3Status == 'Completed & Passed') ? 'Completed' : ((Stage1Status == 'Submitted & Rejected' || Stage2Status == 'Completed & Failed - Redo' || Stage3Status == 'Completed & Failed - Redo') ? 'Needs Rework' : (Stage1Status == 'Not Started' ? 'Not Started' : 'In Progress')))",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "text",
+    "id": "Remarks",
+    "caption": "Remarks",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "ChecklistQualitySection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "ChecklistQualityLabel-readonly",
+    "caption": "<h3>Checklist Quality Assessment — Formula 1</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistF",
+    "caption": "Checklist item F",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistG",
+    "caption": "Checklist item G",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistH",
+    "caption": "Checklist item H",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistI",
+    "caption": "Checklist item I",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistJ",
+    "caption": "Checklist item J",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistK",
+    "caption": "Checklist item K",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "ChecklistL",
+    "caption": "Final checklist confirmation",
+    "options": [
+      { "key": "Y", "caption": "Y", "order": "1" },
+      { "key": "N", "caption": "N", "order": "2" }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "validatedtext",
+    "id": "ChecklistQualityRating",
+    "caption": "Checklist Quality Rating (auto)",
+    "expression": "(District == null || District.trim().isEmpty()) ? '' : ((((ChecklistF == 'N' ? 1 : 0) + (ChecklistG == 'N' ? 1 : 0) + (ChecklistH == 'N' ? 1 : 0) + (ChecklistI == 'N' ? 1 : 0) + (ChecklistJ == 'N' ? 1 : 0) + (ChecklistK == 'N' ? 1 : 0)) == 0) ? (ChecklistL == 'Y' ? 'Excellent' : 'Good') : ((((ChecklistF == 'N' ? 1 : 0) + (ChecklistG == 'N' ? 1 : 0) + (ChecklistH == 'N' ? 1 : 0) + (ChecklistI == 'N' ? 1 : 0) + (ChecklistJ == 'N' ? 1 : 0) + (ChecklistK == 'N' ? 1 : 0)) < 2) ? 'Fair' : 'Poor'))",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "SourceSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "datasourceLabel-readonly",
+    "caption": "<h3>Form Source</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "sourceFile-readonly",
+    "caption": "File name: preparedness_dashboard_data_entry_template_provincial_level__updated_-1.xlsx | Worksheet: Selection Details | Converted for APMIS JSON form",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  }
+]
 ````
 
