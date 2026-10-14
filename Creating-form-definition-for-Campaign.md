@@ -585,3 +585,39 @@ A Hint is a helper text displayed below a form fields. It provides users with ad
 }
 ````
 The hint property is configured for individual form elements. When specified, its value is displayed directly beneath the corresponding input field in the user interface.
+
+
+## validatedtext
+
+The validatedtext type is an auto-calculated, read-only text field that dynamically generates and displays string outputs (such as statuses, quality ratings, or categories) based on the evaluation of a SpEL expression. Unlike standard expression fields that perform mathematical calculations to return numbers, validatedtext uses conditional logic to output specific text based on the values of other fields in the form.
+
+Key Characteristics:
+
+Requires an Expression: The field relies entirely on the "expression" attribute to determine its value.
+
+String Outputs: The expression must resolve to a string wrapped in single quotes (e.g., 'Excellent', 'Needs Rework', 'Completed').
+
+Ternary Logic: Complex evaluations are typically structured using nested ternary operators: (Condition) ? 'Result if True' : 'Result if False'.
+
+### 1. Handling Null or Empty States
+When using validatedtext, it is critical to prevent the expression from evaluating before the user has provided the necessary inputs. If the required prerequisite fields are empty, the field should display nothing.
+
+Basic Syntax for Null Checking:
+
+JSON
+"(RequiredField == null || RequiredField.trim().isEmpty()) ? '' : (Your Logic Here)"
+This ensures that if the field RequiredField is not yet filled out, the validatedtext field remains blank ('').
+
+### 2. Evaluating Boolean vs. String Inputs
+Depending on the types of fields you are evaluating, your expression logic must adapt to how SORMAS stores the data.
+
+Evaluating yes-no Types: The system stores these as boolean values. You must check against true or false (without quotes).
+
+Evaluating dropdown Types: If you are using a dropdown with "Y" and "N" options or "Yes" and "No", the system stores these as strings. You must check against 'Y' or 'N'/ 'Yes' or 'No' (with single quotes).
+
+Complete Form Examples Using validatedtext
+To understand how validatedtext fits into a full form and interacts with other fields, review the following complete JSON form definitions.
+
+Example 1: Evaluating yes-no Fields (Boolean Logic)
+This form (districtpreparedness-provincial-form-yes-no.json) uses native yes-no fields for data collection. Notice how the expressions for PercentageQualityRating and ChecklistQualityRating evaluate fields like DocumentationFinalized and ChecklistF using boolean logic (e.g., DocumentationFinalized == true, ChecklistF == false).
+
