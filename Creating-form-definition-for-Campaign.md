@@ -621,3 +621,539 @@ To understand how validatedtext fits into a full form and interacts with other f
 Example 1: Evaluating yes-no Fields (Boolean Logic)
 This form (districtpreparedness-provincial-form-yes-no.json) uses native yes-no fields for data collection. Notice how the expressions for PercentageQualityRating and ChecklistQualityRating evaluate fields like DocumentationFinalized and ChecklistF using boolean logic (e.g., DocumentationFinalized == true, ChecklistF == false).
 
+````
+JSON
+[
+  {
+    "type": "label",
+    "id": "DistrictPreparednessTitle-readonly",
+    "caption": "<h2>District Preparedness and Readiness — Provincial Level</h2>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "SelectionDetailsSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "SelectionDetailsLabel-readonly",
+    "caption": "<h3>Selection Readiness: District Detail</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "text",
+    "id": "Province",
+    "caption": "Province (auto)",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "text",
+    "id": "District",
+    "caption": "District (pick from list)",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "Stage1Status",
+    "caption": "Stage 1: Development & Submission",
+    "options": [
+      {
+        "key": "Not Started",
+        "caption": "Not Started",
+        "order": "1"
+      },
+      {
+        "key": "In Progress",
+        "caption": "In Progress",
+        "order": "2"
+      },
+      {
+        "key": "Submitted & Completed",
+        "caption": "Submitted & Completed",
+        "order": "3"
+      },
+      {
+        "key": "Submitted & Rejected",
+        "caption": "Submitted & Rejected",
+        "order": "4"
+      }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "Stage2Status",
+    "caption": "Stage 2: District Validation",
+    "options": [
+      {
+        "key": "Not Started",
+        "caption": "Not Started",
+        "order": "1"
+      },
+      {
+        "key": "In Progress",
+        "caption": "In Progress",
+        "order": "2"
+      },
+      {
+        "key": "Completed & Passed",
+        "caption": "Completed & Passed",
+        "order": "3"
+      },
+      {
+        "key": "Completed & Failed - Redo",
+        "caption": "Completed & Failed - Redo",
+        "order": "4"
+      }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "dropdown",
+    "id": "Stage3Status",
+    "caption": "Stage 3: Provincial Validation (Audit)",
+    "options": [
+      {
+        "key": "Not Started",
+        "caption": "Not Started",
+        "order": "1"
+      },
+      {
+        "key": "In Progress",
+        "caption": "In Progress",
+        "order": "2"
+      },
+      {
+        "key": "Completed & Passed",
+        "caption": "Completed & Passed",
+        "order": "3"
+      },
+      {
+        "key": "Completed & Failed - Redo",
+        "caption": "Completed & Failed - Redo",
+        "order": "4"
+      }
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "DocumentationFinalized",
+    "caption": "Documentation finalized & signed (Y/N)",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "DistrictCommitteeSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "DistrictCommitteeLabel-readonly",
+    "caption": "<h3>District Committee (DC)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "DCPercentLocal",
+    "caption": "DC % local",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "DCPercentLiterate",
+    "caption": "DC % literate",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "DCPercentAdult",
+    "caption": "DC % ≥18",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "CommunityShuraSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "CommunityShuraLabel-readonly",
+    "caption": "<h3>Community Shura (CS)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentLocal",
+    "caption": "CS % local",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentLiterate",
+    "caption": "CS % literate",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentAdult",
+    "caption": "CS % ≥18",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "CSPercentFemale",
+    "caption": "CS % female",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "VaccinatorSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "VaccinatorLabel-readonly",
+    "caption": "<h3>Vaccinators (Vacc)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccPercentLocal",
+    "caption": "Vacc % local",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccTeamsLiteratePercent",
+    "caption": "Vacc % teams with literate member",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccPercentAdult",
+    "caption": "Vacc % ≥18",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "VaccPercentFemale",
+    "caption": "Vacc % female",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "SocialMobilizerSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "SocialMobilizerLabel-readonly",
+    "caption": "<h3>Social Mobilizers (SM)</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentLocal",
+    "caption": "SM % local",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentLiterate",
+    "caption": "SM % literate",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentAge25Plus",
+    "caption": "SM % ≥25",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "range",
+    "id": "SMPercentFemale",
+    "caption": "SM % female",
+    "constraints": [
+      "max=100",
+      "min=0"
+    ],
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "AssessmentResultSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "AssessmentResultLabel-readonly",
+    "caption": "<h3>Assessment Results</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "FieldValidationNoDiscrepancies",
+    "caption": "Field validation: no unresolved discrepancies (Y/N)",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "validatedtext",
+    "id": "PercentageQualityRating",
+    "caption": "Quality Rating (auto)",
+    "expression": "(District == null || District.trim().isEmpty()) ? '' : ((DocumentationFinalized == true && DCPercentLocal == 100 && DCPercentLiterate == 100 && DCPercentAdult == 100 && CSPercentLocal == 100 && CSPercentLiterate == 100 && CSPercentAdult == 100 && VaccPercentLocal == 100 && VaccTeamsLiteratePercent > 50 && VaccPercentAdult == 100 && SMPercentLocal == 100 && SMPercentLiterate == 100 && SMPercentAge25Plus == 100) ? (FieldValidationNoDiscrepancies == true ? (((CSPercentFemale + VaccPercentFemale + SMPercentFemale) / 3.0) > 50 ? 'Excellent' : 'Good') : 'Fair') : 'Poor')",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "validatedtext",
+    "id": "OverallStatus",
+    "caption": "Overall Status (auto)",
+    "expression": "(District == null || District.trim().isEmpty()) ? '' : ((Stage1Status == 'Submitted & Completed' && Stage2Status == 'Completed & Passed' && Stage3Status == 'Completed & Passed') ? 'Completed' : ((Stage1Status == 'Submitted & Rejected' || Stage2Status == 'Completed & Failed - Redo' || Stage3Status == 'Completed & Failed - Redo') ? 'Needs Rework' : (Stage1Status == 'Not Started' ? 'Not Started' : 'In Progress')))",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "textbox",
+    "id": "Remarks",
+    "caption": "Remarks",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "ChecklistQualitySection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "ChecklistQualityLabel-readonly",
+    "caption": "<h3>Checklist Quality Assessment — Formula 1</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistF",
+    "caption": "Checklist item F",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistG",
+    "caption": "Checklist item G",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistH",
+    "caption": "Checklist item H",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistI",
+    "caption": "Checklist item I",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistJ",
+    "caption": "Checklist item J",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistK",
+    "caption": "Checklist item K",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "yes-no",
+    "id": "ChecklistL",
+    "caption": "Final checklist confirmation",
+    "important": true,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "validatedtext",
+    "id": "ChecklistQualityRating",
+    "caption": "Checklist Quality Rating (auto)",
+    "expression": "(District == null || District.trim().isEmpty()) ? '' : ((((ChecklistF == false ? 1 : 0) + (ChecklistG == false ? 1 : 0) + (ChecklistH == false ? 1 : 0) + (ChecklistI == false ? 1 : 0) + (ChecklistJ == false ? 1 : 0) + (ChecklistK == false ? 1 : 0)) == 0) ? (ChecklistL == true ? 'Excellent' : 'Good') : ((((ChecklistF == false ? 1 : 0) + (ChecklistG == false ? 1 : 0) + (ChecklistH == false ? 1 : 0) + (ChecklistI == false ? 1 : 0) + (ChecklistJ == false ? 1 : 0) + (ChecklistK == false ? 1 : 0)) < 2) ? 'Fair' : 'Poor'))",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "section",
+    "id": "SourceSection",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "datasourceLabel-readonly",
+    "caption": "<h3>Form Source</h3>",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  },
+  {
+    "type": "label",
+    "id": "sourceFile-readonly",
+    "caption": "File name: preparedness_dashboard_data_entry_template_provincial_level__updated_-1.xlsx | Worksheet: Selection Details | Converted for APMIS JSON form",
+    "important": false,
+    "warnonerror": false,
+    "ignoredisable": false
+  }
+]
+
+````
+
