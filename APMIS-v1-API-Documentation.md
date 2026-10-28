@@ -169,9 +169,7 @@ This request should return the first 100 records from the population data record
 
 Validation and edge cases
 The implementation contains the following validation condition:
-<html>
-<body>
-<!--StartFragment--><p><span>When </span><span>the </span><span>condition </span><span>is </span><span>satisfied, </span><span>the </span><span>method </span><span>returns </span><span>an </span><span>empty </span><span>list.</span></p><div><div>
+
 Input condition | Expected behaviour
 -- | --
 fetchSize > 5000 | Returns an empty list.
@@ -182,10 +180,6 @@ fetchFromIndex = 0 | Starts at the first record.
 fetchFromIndex = null | No starting offset is applied by the shown pagination logic.
 fetchSize = null | No maximum result count is applied by the shown pagination logic.
 Offset beyond the available records | Returns an empty list.
-
-</div></div><!--EndFragment-->
-</body>
-</html>
 
 
 
