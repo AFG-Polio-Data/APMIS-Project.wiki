@@ -138,7 +138,13 @@ The campaign_uuid and campaignForm_uuid parameters are optional and can be used 
 
 # Population Data Endpoint
 
-The **Population Data Endpoint** provides a paginated interface for retrieving population records stored in APMIS. It is intended to fetch population data in manageable batches rather than retrieve the entire dataset in a single request. It supports paginated retrieval of records and optional filtering by **Campaign UUID** and **Campaign Form UUID**, allowing clients to retrieve data for a specific campaign, a specific form, or both.
+The **Population Data Endpoint** provides a paginated interface for retrieving population records stored in APMIS. It is intended to fetch population data in manageable batches rather than retrieve the entire dataset in a single request. It supports paginated retrieval of records and optional filtering .
+
+Primary capabilities:
+- Retrieve population data in batches using pagination.
+- Return records in a deterministic sort order based on campaign, region, district, and creation date.
+- Limit the number of records returned per request to help manage server load and response sizes.
+
 
 | **Endpoint** | **Parameters** | **Description** |
 |---|---|---|
@@ -149,15 +155,37 @@ The **Population Data Endpoint** provides a paginated interface for retrieving p
 
 | **Parameter** | **Description** |
 |---|---|
-| `fetchDataFromIndex` | Specifies the starting index (offset) from which records should be retrieved. |
-| `dataFetchSize` | Specifies the maximum number of records to return. |
+| `fetchDataFromIndex` | Zero-based index of the first record to retrieve. |
+| `dataFetchSize` | Maximum number of records to retrieve in the request. |
 
 
 ## Example
 
-/apmisrestserver/populationdata?fetchFromIndex=0&fetchSize=100
+GET /apmisrestserver/populationdata?fetchFromIndex=0&fetchSize=100
+
+GET https://your-apmis-server/sormas-rest/apmisrestserver/populationdata?fetchFromIndex=0&fetchSize=1000
 
 This request should return the first 100 records from the population data records.
+
+Validation and edge cases
+The implementation contains the following validation condition:
+<html>
+<body>
+<!--StartFragment--><p><span>When </span><span>the </span><span>condition </span><span>is </span><span>satisfied, </span><span>the </span><span>method </span><span>returns </span><span>an </span><span>empty </span><span>list.</span></p><div><div>
+Input condition | Expected behaviour
+-- | --
+fetchSize > 5000 | Returns an empty list.
+fetchSize < 0 | Returns an empty list.
+fetchFromIndex < 0 | Returns an empty list.
+fetchSize = 0 | No maximum result count is applied by the shown pagination logic.
+fetchFromIndex = 0 | Starts at the first record.
+fetchFromIndex = null | No starting offset is applied by the shown pagination logic.
+fetchSize = null | No maximum result count is applied by the shown pagination logic.
+Offset beyond the available records | Returns an empty list.
+
+</div></div><!--EndFragment-->
+</body>
+</html>
 
 
 
