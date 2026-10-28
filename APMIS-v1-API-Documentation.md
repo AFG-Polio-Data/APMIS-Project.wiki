@@ -136,3 +136,28 @@ The **Campaign Form Data API** provides access to campaign form data records. It
 
 The campaign_uuid and campaignForm_uuid parameters are optional and can be used independently or together to narrow the returned campaign form data records.
 
+# Population Data Endpoint
+
+The **Population Data Endpoint** provides a paginated interface for retrieving population records stored in APMIS. It is intended to fetch population data in manageable batches rather than retrieve the entire dataset in a single request. It supports paginated retrieval of records and optional filtering by **Campaign UUID** and **Campaign Form UUID**, allowing clients to retrieve data for a specific campaign, a specific form, or both.
+
+| **Endpoint** | **Parameters** | **Description** |
+|---|---|---|
+| `/apmisrestserver/populationdata?fetchFromIndex={index}&fetchSize={size}` | Index (Offset), Size (Maximum Result Size) | Retrieves population data records based on the specified pagination settings. |
+
+
+## Query Parameters
+
+| **Parameter** | **Description** |
+|---|---|
+| `fetchDataFromIndex` | Specifies the starting index (offset) from which records should be retrieved. |
+| `dataFetchSize` | Specifies the maximum number of records to return. |
+
+
+## Example
+
+/apmisrestserver/populationdata?fetchFromIndex=0&fetchSize=100
+
+This request should return the first 100 records from the population data records.
+
+
+
